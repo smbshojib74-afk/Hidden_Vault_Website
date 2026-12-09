@@ -58,6 +58,15 @@ const AppShell: React.FC = () => {
 
   useEffect(() => {
     document.title = t.routeTitles[route];
+    const currentUrl = `${window.location.origin}${route === '/' ? '/' : route}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', currentUrl);
+    }
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) {
+      ogUrlEl.setAttribute('content', currentUrl);
+    }
   }, [route, t]);
 
   useEffect(() => {
