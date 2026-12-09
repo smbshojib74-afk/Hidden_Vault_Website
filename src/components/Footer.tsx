@@ -32,10 +32,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, theme, onToggleTheme
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               {t.footer.description}
             </p>
-            <div className="mt-4 space-y-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              <div>{t.footer.packageLabel}: {APP_IDENTITY.packageId}</div>
-              <div>{t.footer.supportLabel}: {APP_IDENTITY.supportEmail}</div>
-            </div>
           </div>
 
           <div className="md:col-span-3">
@@ -82,6 +78,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, theme, onToggleTheme
                 </a>
               </li>
             </ul>
+            <div className="mt-4 space-y-1 border-t border-zinc-200/80 pt-3 font-mono text-xs text-zinc-500 dark:border-[#222222] dark:text-zinc-400">
+              <div className="break-all">{t.footer.packageLabel}: {APP_IDENTITY.packageId}</div>
+              <div>
+                {t.footer.supportLabel}:{' '}
+                <a
+                  href={`mailto:${APP_IDENTITY.supportEmail}`}
+                  className="hover:text-zinc-950 dark:hover:text-white"
+                >
+                  {APP_IDENTITY.supportEmail}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 

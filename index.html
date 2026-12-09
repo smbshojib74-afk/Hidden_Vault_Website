@@ -8,8 +8,18 @@
       name="description"
       content="Hidden Vault is an ad-free, tracker-free Android privacy vault for photos, videos, notes, PDFs, App Lock, and optional Google Drive backup."
     />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Hidden Vault, Android Privacy Vault, Offline Photo Vault, Video Locker Android, Private Notes PDF Vault, Calculator Disguise, Play-Compliant App Lock, Google Drive Backup Vault, Ad-Free Privacy App"
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://hidden-vault-website-pi.vercel.app/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Hidden Vault AI Summary (llms.txt)"
+      href="https://hidden-vault-website-pi.vercel.app/llms.txt"
+    />
     <meta property="og:site_name" content="Hidden Vault" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hidden-vault-website-pi.vercel.app/" />
@@ -35,17 +45,81 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Hidden Vault",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Android 10 - Android 16",
-        "url": "https://hidden-vault-website-pi.vercel.app/",
-        "description": "Offline-first Android privacy vault for photos, videos, notes, PDFs, Play-compliant App Lock, and optional user-owned Google Drive backup.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Hidden Vault",
+            "url": "https://hidden-vault-website-pi.vercel.app/",
+            "inLanguage": ["en", "bn"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Hidden Vault",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Android 10 - Android 16",
+            "softwareRequirements": "Android 10 (API 29) or higher",
+            "url": "https://hidden-vault-website-pi.vercel.app/",
+            "screenshot": "https://hidden-vault-website-pi.vercel.app/assets/aistudio/Screenshot_20261209-112600_2_5d77dc7a.jpg",
+            "description": "Offline-first, ad-free, tracker-free Android privacy vault for photos, videos, rich-text notes, PDFs, Play-compliant App Lock, quick Calculator Disguise, and optional user-owned Google Drive backup.",
+            "featureList": [
+              "Zero-permission Photo Picker (PickVisualMedia) and Share Sheet import",
+              "Private internal sandbox with Room SQLite and Android Keystore AES-256-GCM encryption",
+              "Built-in Photo Editor (crop, rotate, filters)",
+              "Offline Rich-Text Notes and Sandboxed PDF Reader with optional independent locks",
+              "Quick top-right Calculator Disguise switch with custom PIN + = unlock",
+              "Google Play-compliant App Lock using UsageStatsManager and SYSTEM_ALERT_WINDOW without AccessibilityService",
+              "Optional user-owned Google Drive backup using drive.file scope"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "Hidden Vault",
+              "email": "smbshojib74@gmail.com",
+              "url": "https://hidden-vault-website-pi.vercel.app/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Hidden Vault require broad Photos or Storage permissions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Hidden Vault uses Android's zero-permission Photo Picker (PickVisualMedia), ShareReceiverActivity, and Storage Access Framework (OpenDocument) for PDFs, and never requests READ_EXTERNAL_STORAGE, READ_MEDIA_IMAGES, or READ_MEDIA_VIDEO."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Calculator Disguise work in Hidden Vault?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hidden Vault does not open into a calculator automatically on launch. Inside the app in the top-right corner is a quick Calculator button that switches immediately to a working calculator if someone approaches. Entering your configured PIN and pressing = returns to the vault."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Hidden Vault App Lock use AccessibilityService or QUERY_ALL_PACKAGES?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Hidden Vault App Lock is Google Play-compliant and uses UsageStatsManager, SYSTEM_ALERT_WINDOW, a visible Foreground Service notification, ACTION_MAIN / CATEGORY_LAUNCHER queries, and BiometricPrompt."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are user photos or backups stored on developer servers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Hidden Vault has zero developer servers, zero ads, and zero analytics trackers. Optional cloud backups upload directly to the user's own Google Drive folder (Hidden Vault Backups) under the narrow drive.file scope."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,6 +145,29 @@
   </head>
   <body class="bg-zinc-50 text-zinc-950 dark:bg-black dark:text-zinc-100 antialiased selection:bg-violet-600 selection:text-white">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Hidden Vault — Offline-First Privacy Vault for Android</h1>
+        <p>
+          Hidden Vault (com.aistudio.hiddenvault.kxmpzq) is an ad-free, tracker-free privacy vault app for Android 10 (API 29) through Android 16 (API 36).
+          Keep private photos, videos, notes, PDFs, and app lock securely inside your phone's isolated internal sandbox with Android Keystore AES-256-GCM encryption and zero developer servers.
+        </p>
+        <h2>Core Features</h2>
+        <ul>
+          <li>Private Photo &amp; Video Vault via Android zero-permission Photo Picker (PickVisualMedia) &amp; Share menu, plus built-in Photo Editor.</li>
+          <li>Offline Rich-Text Notes &amp; Sandboxed PDF Reader (OpenDocument) with optional independent Notes Lock &amp; PDF Lock.</li>
+          <li>Multi-layer locks using salted SHA-256 + Android Keystore AES-256-GCM, numeric PIN, BiometricPrompt, DOB recovery, and 30s-600s lockouts.</li>
+          <li>Quick Top-Right Calculator Disguise button inside the app: tap anytime for instant privacy and unlock with your set PIN + =.</li>
+          <li>Google Play-compliant App Lock using UsageStatsManager, SYSTEM_ALERT_WINDOW, and Foreground Service without AccessibilityService or QUERY_ALL_PACKAGES.</li>
+          <li>Optional user-owned Google Drive backup using narrow drive.file, userinfo.email, and userinfo.profile scopes.</li>
+        </ul>
+        <p>
+          Official Website: https://hidden-vault-website-pi.vercel.app/ |
+          Privacy Policy: https://hidden-vault-website-pi.vercel.app/privacy-policy |
+          Support: smbshojib74@gmail.com
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

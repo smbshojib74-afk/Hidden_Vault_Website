@@ -33,6 +33,10 @@ const DEFAULT_HERO_SLIDES: SlideItem[] = [
 interface AppPreviewCarouselProps {
   slides?: SlideItem[];
   embedded?: boolean;
+  titleEn?: string;
+  titleBn?: string;
+  subtitleEn?: string;
+  subtitleBn?: string;
   captionEn?: string;
   captionBn?: string;
 }
@@ -40,6 +44,10 @@ interface AppPreviewCarouselProps {
 export const AppPreviewCarousel: React.FC<AppPreviewCarouselProps> = ({
   slides = DEFAULT_HERO_SLIDES,
   embedded = false,
+  titleEn = 'App Interface Preview',
+  titleBn = 'অ্যাপ ইন্টারফেস প্রিভিউ',
+  subtitleEn = 'Swipe horizontally or tap to switch view',
+  subtitleBn = 'অন্য থিম দেখতে সোয়াইপ বা ক্লিক করুন',
   captionEn = 'Hidden Vault Private Vault',
   captionBn = 'Hidden Vault প্রাইভেট ভল্ট',
 }) => {
@@ -83,6 +91,7 @@ export const AppPreviewCarousel: React.FC<AppPreviewCarouselProps> = ({
     startXRef.current = null;
   };
 
+  const hasMultiple = slides.length > 1;
   const activeSlide = slides[activeIndex] ?? slides[0];
 
   const innerContent = (
@@ -91,41 +100,45 @@ export const AppPreviewCarousel: React.FC<AppPreviewCarouselProps> = ({
         <div className="mb-4 flex w-full items-center justify-between gap-3">
           <div>
             <div className="text-xs font-semibold text-zinc-950 dark:text-white">
-              {lang === 'bn' ? 'অ্যাপ ইন্টারফেস প্রিভিউ' : 'App Interface Preview'}
+              {lang === 'bn' ? titleBn : titleEn}
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              {lang === 'bn'
-                ? 'অন্য থিম দেখতে সোয়াইপ বা ক্লিক করুন'
-                : 'Swipe horizontally or tap to switch view'}
+              {lang === 'bn' ? subtitleBn : subtitleEn}
             </div>
           </div>
-          <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
-            {activeIndex + 1} / {slides.length}
-          </span>
+          {hasMultiple && (
+            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+              {activeIndex + 1} / {slides.length}
+            </span>
+          )}
         </div>
       )}
 
       {/* Swipeable Single-Screen Frame */}
       <div className="flex w-full items-center justify-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          onClick={() => goTo(activeIndex - 1)}
-          disabled={activeIndex === 0}
-          aria-label={lang === 'bn' ? 'আগের ছবি' : 'Previous screenshot'}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed dark:border-[#222222] dark:bg-[#161616] dark:text-zinc-200 dark:hover:bg-[#222222] cursor-pointer"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
+        {hasMultiple && (
+          <button
+            type="button"
+            onClick={() => goTo(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label={lang === 'bn' ? 'আগের ছবি' : 'Previous screenshot'}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed dark:border-[#222222] dark:bg-[#161616] dark:text-zinc-200 dark:hover:bg-[#222222] cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        )}
 
         <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={finishDrag}
-          className={`relative w-full overflow-hidden rounded-[20px] border border-zinc-300 bg-black select-none touch-pan-y cursor-grab active:cursor-grabbing dark:border-[#2a2a2a] ${
+          onPointerDown={hasMultiple ? handlePointerDown : undefined}
+          onPointerMove={hasMultiple ? handlePointerMove : undefined}
+          onPointerUp={hasMultiple ? finishDrag : undefined}
+          onPointerCancel={hasMultiple ? finishDrag : undefined}
+          className={`relative w-full overflow-hidden rounded-[20px] border border-zinc-300 bg-black select-none touch-pan-y dark:border-[#2a2a2a] ${
+            hasMultiple ? 'cursor-grab active:cursor-grabbing' : ''
+          } ${
             embedded ? 'max-w-[205px]' : 'max-w-[260px] sm:max-w-[275px]'
           }`}
-          aria-roledescription="carousel"
+          aria-roledescription={hasMultiple ? 'carousel' : undefined}
           aria-label={lang === 'bn' ? 'অ্যাপ স্ক্রিনশট সোয়াইপার' : 'App screenshot carousel'}
         >
           <div
@@ -149,40 +162,44 @@ export const AppPreviewCarousel: React.FC<AppPreviewCarouselProps> = ({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => goTo(activeIndex + 1)}
-          disabled={activeIndex === slides.length - 1}
-          aria-label={lang === 'bn' ? 'পরের ছবি' : 'Next screenshot'}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed dark:border-[#222222] dark:bg-[#161616] dark:text-zinc-200 dark:hover:bg-[#222222] cursor-pointer"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
+        {hasMultiple && (
+          <button
+            type="button"
+            onClick={() => goTo(activeIndex + 1)}
+            disabled={activeIndex === slides.length - 1}
+            aria-label={lang === 'bn' ? 'পরের ছবি' : 'Next screenshot'}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed dark:border-[#222222] dark:bg-[#161616] dark:text-zinc-200 dark:hover:bg-[#222222] cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       {/* Mode Switcher Controls */}
-      <div className="mt-4 flex items-center gap-1 rounded-lg border border-zinc-200 bg-white p-1 dark:border-[#222222] dark:bg-[#161616]">
-        {slides.map((slide, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              onClick={() => goTo(idx)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isActive
-                  ? 'bg-violet-600 text-white'
-                  : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-              aria-pressed={isActive}
-            >
-              {lang === 'bn' ? slide.labelBn : slide.labelEn}
-            </button>
-          );
-        })}
-      </div>
+      {hasMultiple && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-1 rounded-lg border border-zinc-200 bg-white p-1 dark:border-[#222222] dark:bg-[#161616]">
+          {slides.map((slide, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => goTo(idx)}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-violet-600 text-white'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                }`}
+                aria-pressed={isActive}
+              >
+                {lang === 'bn' ? slide.labelBn : slide.labelEn}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      <div className="mt-2 text-center text-[11px] text-zinc-500 dark:text-zinc-400">
+      <div className={`${hasMultiple ? 'mt-2' : 'mt-4'} text-center text-[11px] text-zinc-500 dark:text-zinc-400`}>
         {lang === 'bn' ? activeSlide.labelBn : activeSlide.labelEn} ·{' '}
         {lang === 'bn' ? captionBn : captionEn}
       </div>

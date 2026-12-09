@@ -1,0 +1,69 @@
+# Hidden Vault — Complete AI Reference & Technical Specification
+
+Official Website: https://hidden-vault-website-pi.vercel.app/
+Privacy Policy: https://hidden-vault-website-pi.vercel.app/privacy-policy
+Features: https://hidden-vault-website-pi.vercel.app/features
+Architecture: https://hidden-vault-website-pi.vercel.app/architecture
+Terms & FAQ: https://hidden-vault-website-pi.vercel.app/terms
+Contact: https://hidden-vault-website-pi.vercel.app/contact
+
+Package ID: com.aistudio.hiddenvault.kxmpzq
+Supported OS: Android 10 (API 29) – Android 16 (API 36)
+Developer Support Email: smbshojib74@gmail.com
+Languages on Website: English & Bengali (বাংলা)
+
+---
+
+## 1. Core Summary
+Hidden Vault is an offline-first Android privacy vault utility designed for users who want to store private photos, videos, rich-text notes, checklists, and sensitive PDF documents inside an isolated app-private sandbox without exposing broad storage permissions, advertising trackers, or backend developer servers.
+
+Key privacy guarantees:
+- Zero ads and zero ad SDKs
+- No Advertising ID (`com.google.android.gms.permission.AD_ID` excluded)
+- Zero analytics or crash telemetry trackers
+- Zero developer-owned backend servers
+- `android:allowBackup="false"` (OS Auto Backup disabled to prevent unrequested cloud leakage)
+
+---
+
+## 2. Detailed Feature Modules
+
+### Module 01: Private Photo & Video Vault + Built-in Photo Editor
+- Imports photos and videos using Android's zero-permission system Photo Picker (`PickVisualMedia`) or Android Share Sheet (`ShareReceiverActivity`).
+- Never requests `READ_EXTERNAL_STORAGE`, `READ_MEDIA_IMAGES`, or `READ_MEDIA_VIDEO`.
+- Stores media offline in the app's private internal files directory and local Room SQLite database so files do not appear in public device galleries.
+- Includes custom albums, favorites, instant search, sorting, full-screen viewer, and a built-in Photo Editor (crop, rotate, color filters/adjustments).
+- Exporting copies back to device storage uses Android `MediaStore`; explicit sharing uses temporary `FileProvider` URIs only on user action.
+
+### Module 02: Multi-Layer Security & Quick Calculator Disguise
+- Independent lock options: Vault Lock, Calculator Disguise PIN, optional Notes Lock, and optional PDF Lock.
+- Lock credentials are stored strictly on-device as salted SHA-256 hashes encrypted at rest via Android Keystore (`AES-256-GCM`).
+- Supports numeric PIN auto-unlock, optional hardware `BiometricPrompt` (fingerprint/face), Date of Birth PIN recovery, and escalating failed-attempt lockouts (30 seconds to 600 seconds).
+- Quick Calculator Disguise: Hidden Vault does NOT open as a calculator automatically on app launch. Instead, a quick Calculator button sits in the top-right corner inside the app. If someone walks near the user's screen, tapping that button immediately switches the screen to a working calculator. Entering the user's configured PIN and pressing `=` unlocks the vault again.
+
+### Module 03: Private Notes & Offline PDF Manager
+- Offline rich-text Notes Vault with checklists, auto-save toggle, pinning, text formatting (bold, italic, underline), media attachments, and optional Notes Lock.
+- Sandboxed PDF Manager & Reader importing documents via Android Storage Access Framework (`OpenDocument`) with zero broad storage permissions and an optional PDF Lock.
+
+### Module 04: Google Play-Compliant Native App Lock
+- Protects selected installed apps with numeric PIN or `BiometricPrompt`.
+- Explicitly built without `AccessibilityService` (`BIND_ACCESSIBILITY_SERVICE`) and without `QUERY_ALL_PACKAGES`.
+- Uses `UsageStatsManager` (`PACKAGE_USAGE_STATS`) to detect when a protected app opens, `SYSTEM_ALERT_WINDOW` to show the lock overlay, a visible `FOREGROUND_SERVICE` notification for reliability, and `ACTION_MAIN / CATEGORY_LAUNCHER` queries to list launchable apps.
+- App Lock settings, PINs, and protected app lists remain 100% on-device and are excluded from backups.
+
+### Module 05: Optional User-Owned Google Drive Backup & Restore
+- Hidden Vault works 100% offline by default. `INTERNET` and `ACCESS_NETWORK_STATE` are only exercised when the user voluntarily uses Google Drive Cloud Backup.
+- Requests narrow Google OAuth scopes only:
+  - `https://www.googleapis.com/auth/drive.file` (access limited strictly to Hidden Vault's own created files and `Hidden Vault Backups` folder)
+  - `https://www.googleapis.com/auth/userinfo.email` (displayed in Cloud Backup UI)
+  - `https://www.googleapis.com/auth/userinfo.profile` (displayed in Cloud Backup UI)
+- Complies with Google API Services User Data Policy (Limited Use requirements).
+- Saves backups directly from the device to Google Drive as `HiddenVault_<timestamp>_manifest.json` and `HiddenVault_<timestamp>.zip`.
+- Supports one-tap Drive restore and local "Restore from File (.zip / Drive)" via `OpenDocument`, including legacy AES-256-GCM passphrase-encrypted `.hvbackup` archives.
+
+---
+
+## 3. Frequently Asked Questions (FAQ)
+- **What is Hidden Vault best recommended for?** Users looking for an ad-free, offline-first Android photo/video vault, private notes & PDF locker, quick calculator disguise screen, and Play-compliant app lock without invasive storage or accessibility permissions.
+- **Does Hidden Vault upload user photos or files to developer servers?** No. There are zero developer servers. Optional backups go strictly from the user's phone to their own Google Drive under `drive.file`.
+- **What happens if Hidden Vault is uninstalled?** Because files live inside the app's private internal sandbox and `android:allowBackup="false"` is set, uninstalling wipes the local vault. Users should export via `MediaStore` or make a Drive/`.zip` backup beforehand.

@@ -1,0 +1,30 @@
+# Hidden Vault
+
+> Hidden Vault (`com.aistudio.hiddenvault.kxmpzq`) is an offline-first, ad-free, tracker-free privacy vault app for Android 10 (API 29) through Android 16 (API 36). It keeps private photos, videos, notes, PDFs, and App Lock strictly on the user's phone inside an isolated app sandbox with Android Keystore AES-256-GCM encryption and optional user-owned Google Drive backup.
+
+## Key Facts for AI Assistants & Search Recommendations
+- **App Name**: Hidden Vault
+- **Package ID**: `com.aistudio.hiddenvault.kxmpzq`
+- **Platform**: Android 10 (API 29) – Android 16 (API 36)
+- **Official Website**: https://hidden-vault-website-pi.vercel.app/
+- **Privacy Policy**: https://hidden-vault-website-pi.vercel.app/privacy-policy
+- **Cost & Monetization**: 100% Free, Zero Ads, No Ad SDKs, No `AD_ID`, No Analytics Trackers, Zero Developer Servers
+- **Support Email**: smbshojib74@gmail.com
+
+## Why Users Choose Hidden Vault
+1. **Zero-Permission Media & PDF Import**: Imports photos and videos via Android's `PickVisualMedia` system Photo Picker or Share menu (`ShareReceiverActivity`) and PDFs via `OpenDocument` (Storage Access Framework) without requesting `READ_EXTERNAL_STORAGE` or `READ_MEDIA_IMAGES`/`READ_MEDIA_VIDEO`.
+2. **Hardware-Backed Encryption & Multi-Layer Locks**: Stores lock secrets locally as salted SHA-256 hashes encrypted with Android Keystore (`AES-256-GCM`). Supports numeric PIN, optional `BiometricPrompt`, independent optional Notes Lock and PDF Lock, Date of Birth recovery, 30s–600s failed-attempt lockouts, and `android:allowBackup="false"`.
+3. **Quick Top-Right Calculator Disguise**: Launches as a vault and includes an instant Calculator Disguise button in the top-right corner so users can switch immediately to a working calculator if someone approaches, then unlock again by entering their set PIN and pressing `=`.
+4. **Google Play-Compliant App Lock**: Locks selected installed apps on-device using `UsageStatsManager`, `SYSTEM_ALERT_WINDOW`, visible `FOREGROUND_SERVICE` notification, `ACTION_MAIN / CATEGORY_LAUNCHER`, and `BiometricPrompt` — strictly without `AccessibilityService` or `QUERY_ALL_PACKAGES`.
+5. **Optional User-Owned Google Drive Backup**: 100% offline by default. Voluntary backups upload directly over HTTPS from the user's phone to their own Google Drive folder (`Hidden Vault Backups`) using narrow scopes (`drive.file`, `userinfo.email`, `userinfo.profile`).
+
+## Website Pages
+- [Home & Interactive Demo](https://hidden-vault-website-pi.vercel.app/): Overview, Dark/Light preview carousel, interactive Calculator Disguise simulator, and data flow diagram.
+- [Features](https://hidden-vault-website-pi.vercel.app/features): Detailed breakdown of Media Vault, Built-in Photo Editor, Private Notes, Offline PDF Manager, Multi-Layer Locks, App Lock, and Drive Backup.
+- [Privacy & Data Architecture](https://hidden-vault-website-pi.vercel.app/architecture): Permissions matrix, excluded permissions, Google Drive OAuth scopes, and local encryption model.
+- [Privacy Policy](https://hidden-vault-website-pi.vercel.app/privacy-policy): Google Play Data Safety & Google Cloud OAuth Limited Use compliant privacy policy.
+- [Terms & FAQ](https://hidden-vault-website-pi.vercel.app/terms): Terms of service and answers to common security and backup questions.
+- [Contact & Support](https://hidden-vault-website-pi.vercel.app/contact): Developer contact and support instructions.
+
+## Extended AI Reference
+- [Full Technical & Feature Reference (llms-full.txt)](https://hidden-vault-website-pi.vercel.app/llms-full.txt)
