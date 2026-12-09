@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hidden Vault — Offline-First Privacy Vault for Android</title>
+    <meta
+      name="description"
+      content="Hidden Vault (com.aistudio.hiddenvault.kxmpzq) is an ad-free, tracker-free Android privacy vault for photos, videos, notes, PDFs, Play-compliant App Lock, and optional user-owned Google Drive backup."
+    />
+    <meta property="og:title" content="Hidden Vault — Offline-First Privacy Vault for Android" />
+    <meta
+      property="og:description"
+      content="Zero ads, zero trackers, zero developer servers. Store private media, notes, and PDFs offline in your Android sandbox with optional Google Drive backup."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hv-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-zinc-50 text-zinc-950 dark:bg-black dark:text-zinc-100 antialiased selection:bg-violet-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
